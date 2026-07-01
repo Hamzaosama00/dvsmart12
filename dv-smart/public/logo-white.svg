@@ -1,0 +1,8 @@
+<svg width="220" height="56" viewBox="0 0 220 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="56" height="56" rx="12" fill="#178A43"/>
+  <path d="M16 16H26C31.5228 16 36 20.4772 36 26V30C36 35.5228 31.5228 40 26 40H16V16Z" stroke="white" stroke-width="3.5" stroke-linejoin="round" fill="none"/>
+  <circle cx="26" cy="28" r="3" fill="white"/>
+  <path d="M40 19L44 19M40 25L44 25M40 31L44 31" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="68" y="26" font-family="Poppins, sans-serif" font-weight="800" font-size="22" fill="#FFFFFF">DV Smart</text>
+  <text x="68" y="44" font-family="Inter, sans-serif" font-weight="500" font-size="10" fill="#9CA3AF" letter-spacing="2">ENGINEERING SOLUTIONS</text>
+</svg>

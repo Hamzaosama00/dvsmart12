@@ -1,0 +1,176 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* DV Smart Brand Colors */
+  --color-brand-green: #178A43;
+  --color-brand-green-dark: #0F6B33;
+  --color-brand-green-light: #1FA356;
+  --color-white: #FFFFFF;
+  --color-charcoal: #1F2937;
+  --color-charcoal-light: #374151;
+  --color-light-gray: #F8F9FA;
+  --color-light-gray-2: #F1F3F5;
+
+  /* Semantic colors */
+  --color-background: var(--white);
+  --color-foreground: var(--charcoal);
+  --color-card: var(--white);
+  --color-card-foreground: var(--charcoal);
+  --color-popover: var(--white);
+  --color-popover-foreground: var(--charcoal);
+  --color-primary: #178A43;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #F8F9FA;
+  --color-secondary-foreground: #1F2937;
+  --color-muted: #F8F9FA;
+  --color-muted-foreground: #6B7280;
+  --color-accent: #F8F9FA;
+  --color-accent-foreground: #1F2937;
+  --color-destructive: #DC2626;
+  --color-destructive-foreground: #ffffff;
+  --color-border: #E5E7EB;
+  --color-input: #E5E7EB;
+  --color-ring: #178A43;
+
+  /* Fonts */
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-poppins);
+  --font-body: var(--font-inter);
+
+  /* Chart colors */
+  --color-chart-1: #178A43;
+  --color-chart-2: #1F2937;
+  --color-chart-3: #1FA356;
+  --color-chart-4: #6B7280;
+  --color-chart-5: #9CA3AF;
+
+  /* Sidebar */
+  --color-sidebar: #ffffff;
+  --color-sidebar-foreground: #1F2937;
+  --color-sidebar-primary: #178A43;
+  --color-sidebar-primary-foreground: #ffffff;
+  --color-sidebar-accent: #F8F9FA;
+  --color-sidebar-accent-foreground: #1F2937;
+  --color-sidebar-border: #E5E7EB;
+  --color-sidebar-ring: #178A43;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: #ffffff;
+    color: #1F2937;
+    font-family: var(--font-inter), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-poppins), system-ui, sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  ::selection {
+    background-color: #178A43;
+    color: #ffffff;
+  }
+}
+
+@layer utilities {
+  .font-heading {
+    font-family: var(--font-poppins), system-ui, sans-serif;
+  }
+  .font-body {
+    font-family: var(--font-inter), system-ui, sans-serif;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .container-px {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  @media (min-width: 640px) {
+    .container-px {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .container-px {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+  .shadow-soft {
+    box-shadow: 0 2px 8px -2px rgba(31, 41, 55, 0.06), 0 4px 16px -4px rgba(31, 41, 55, 0.06);
+  }
+  .shadow-soft-lg {
+    box-shadow: 0 8px 24px -6px rgba(31, 41, 55, 0.08), 0 12px 32px -8px rgba(31, 41, 55, 0.08);
+  }
+  .shadow-green-glow {
+    box-shadow: 0 8px 24px -6px rgba(23, 138, 67, 0.25), 0 4px 12px -4px rgba(23, 138, 67, 0.15);
+  }
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #F8F9FA;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #D1D5DB;
+    border-radius: 8px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #178A43;
+  }
+}
+
+/* Marquee animation */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+/* Slow spin for gears */
+@keyframes slow-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-slow-spin {
+  animation: slow-spin 12s linear infinite;
+}
+
+/* Grid background pattern */
+.bg-grid-pattern {
+  background-image: linear-gradient(rgba(23, 138, 67, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 138, 67, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Hero overlay */
+.hero-overlay {
+  background: linear-gradient(180deg, rgba(31, 41, 55, 0.55) 0%, rgba(31, 41, 55, 0.75) 100%);
+}
